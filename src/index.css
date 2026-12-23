@@ -239,3 +239,79 @@ footer {
     padding: 20px;
   }
 }
+
+.progress-track {
+  height: 10px;
+  background: #e5eaf1;
+  border-radius: 20px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4169e1;
+  transition: width 0.3s ease;
+}
+
+.lesson-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.lesson-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-sidebar button {
+  text-align: left;
+  background: white;
+  color: #536176;
+  border: 1px solid #e5eaf1;
+}
+
+.lesson-sidebar button.selected-lesson {
+  background: #edf3ff;
+  color: #4169e1;
+  border-color: #4169e1;
+}
+
+.lesson-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.lesson-content h2 {
+  margin: 20px 0;
+}
+
+.lesson-content h3 {
+  margin: 25px 0 12px;
+}
+
+.lesson-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-navigation {
+    flex-wrap: wrap;
+  }
+}
