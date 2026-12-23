@@ -1,5 +1,5 @@
-
-import { useState } from "react";
+import CodePlayground from "./components/CodePlayground.jsx";
+import { useState, useEffect } from "react";
 import "./index.css";
 
 const courses = [
@@ -45,9 +45,17 @@ const htmlLessons = [
 function App() {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [lessonIndex, setLessonIndex] = useState(0);
-  const [completed, setCompleted] = useState([]);
-
+  const [searchTerm, setSearchTerm] = useState("");
+  const [completed, setCompleted] = useState(() => {
+  return JSON.parse(localStorage.getItem("devdocs-completed") || "[]");
+});
+useEffect(() => {
+  localStorage.setItem("devdocs-completed", JSON.stringify(completed));
+}, [completed]);
   const currentLesson = htmlLessons[lessonIndex];
+  const filteredCourses = courses.filter((course) =>
+  course.title.toLowerCase().includes(searchTerm.toLowerCase())
+);
 
   function finishLesson() {
     if (!completed.includes(lessonIndex)) {
@@ -89,9 +97,16 @@ function App() {
           <section id="tutorials" className="tutorials">
             <h2>Explore Tutorials</h2>
             <p>Choose a programming language.</p>
+            <input
+  type="text"
+  placeholder="Search courses..."
+  value={searchTerm}
+  onChange={(e) => setSearchTerm(e.target.value)}
+  className="course-search"
+/>
 
             <div className="course-grid">
-              {courses.map(course => (
+             {filteredCourses.map(course => (
                 <article className="course-card" key={course.title}>
                   <div className="course-icon">{course.icon}</div>
                   <span className="level">Beginner</span>
@@ -104,7 +119,11 @@ function App() {
                     Explore →
                   </button>
                 </article>
-              ))}
+              ))}{filteredCourses.length === 0 && (
+  <p className="no-results">
+    No courses found. Try another search.
+  </p>
+)}
             </div>
           </section>
         </>
@@ -195,7 +214,7 @@ function App() {
           </div>
         </main>
       )}
-
+<CodePlayground />
       <section id="about" className="about">
         <h2>Programming made simple.</h2>
         <p>
