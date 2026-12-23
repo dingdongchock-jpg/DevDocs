@@ -187,3 +187,55 @@ footer {
     padding: 80px 20px;
   }
 }
+
+.lesson-page {
+  max-width: 850px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+}
+
+.lesson-page h1 {
+  font-size: 38px;
+  margin: 20px 0;
+}
+
+.lesson-page h2 {
+  margin: 30px 0 15px;
+}
+
+.lesson-page p,
+.lesson-page li {
+  color: #64748b;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.lesson-page pre {
+  background: #17243a;
+  color: #e2e8f0;
+  padding: 22px;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.lesson-page button {
+  margin: 15px 0;
+}
+
+.lesson-tip {
+  background: #edf3ff;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 25px 0;
+}
+
+@media (max-width: 650px) {
+  .lesson-page {
+    margin: 20px 10px;
+    padding: 20px;
+  }
+}
