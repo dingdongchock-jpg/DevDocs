@@ -1,3 +1,6 @@
+import Dashboard from "./components/Dashboard.jsx";
+import Leaderboard from "./components/Leaderboard.jsx";
+import Quiz from "./components/Quiz.jsx";
 import CodePlayground from "./components/CodePlayground.jsx";
 import { useState, useEffect } from "react";
 import "./index.css";
@@ -46,6 +49,9 @@ function App() {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [lessonIndex, setLessonIndex] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
+  const [darkMode, setDarkMode] = useState(
+  localStorage.getItem("devdocs-theme") === "dark"
+);
   const [completed, setCompleted] = useState(() => {
   return JSON.parse(localStorage.getItem("devdocs-completed") || "[]");
 });
@@ -56,6 +62,14 @@ useEffect(() => {
   const filteredCourses = courses.filter((course) =>
   course.title.toLowerCase().includes(searchTerm.toLowerCase())
 );
+useEffect(() => {
+  document.body.classList.toggle("dark-mode", darkMode);
+
+  localStorage.setItem(
+    "devdocs-theme",
+    darkMode ? "dark" : "light"
+  );
+}, [darkMode]);
 
   function finishLesson() {
     if (!completed.includes(lessonIndex)) {
@@ -77,6 +91,13 @@ useEffect(() => {
           <a href="#about">About</a>
         </div>
       </nav>
+    <button
+  className="theme-toggle"
+  onClick={() => setDarkMode(!darkMode)}
+>
+  {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+</button>
+  
 
       {!selectedCourse ? (
         <>
@@ -215,6 +236,13 @@ useEffect(() => {
         </main>
       )}
 <CodePlayground />
+
+<Dashboard />
+
+<Quiz />
+
+<Leaderboard />
+
       <section id="about" className="about">
         <h2>Programming made simple.</h2>
         <p>

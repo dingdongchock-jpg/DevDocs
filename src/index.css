@@ -476,3 +476,490 @@ button:disabled {
     min-height: 250px;
   }
 }
+
+.quiz-section {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.quiz-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.quiz-section > p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.quiz-question {
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.quiz-question h3 {
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin: 5px 0;
+  background: #f7f8fa;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  background: #edf1ff;
+}
+
+.quiz-option input {
+  cursor: pointer;
+}
+
+.quiz-section button {
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.quiz-section button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.quiz-result {
+  margin-top: 25px;
+  padding: 20px;
+  background: #edf7ed;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .quiz-section {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+}
+
+.quiz-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.quiz-subjects button {
+  margin-top: 0;
+  padding: 10px 20px;
+  background: #e5e7eb;
+  color: #333;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quiz-subjects button:hover {
+  background: #dbeafe;
+}
+
+.quiz-subjects button.active-subject {
+  background: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+}
+
+.quiz-subjects button.active-subject:hover {
+  background: #1d4ed8;
+}
+
+.leaderboard-section {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.leaderboard-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.leaderboard-section > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.leaderboard-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.leaderboard-form input,
+.leaderboard-form select {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.leaderboard-form button {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.leaderboard-entry {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  margin-top: 10px;
+  background: #f7f8fa;
+  border-radius: 8px;
+}
+
+.leaderboard-entry span {
+  color: #666;
+}
+
+@media (max-width: 600px) {
+  .leaderboard-section {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+
+  .leaderboard-entry {
+    grid-template-columns: 1fr auto;
+  }
+
+  .leaderboard-entry span {
+    grid-column: 1;
+  }
+}
+
+.dashboard-section {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.dashboard-section > p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.dashboard-section > input {
+  width: 100%;
+  max-width: 400px;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.dashboard-card {
+  padding: 25px 15px;
+  text-align: center;
+  background: #f4f7ff;
+  border-radius: 12px;
+}
+
+.dashboard-card h3 {
+  font-size: 30px;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+.dashboard-card p {
+  color: #666;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-section {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.dark-mode .navbar,
+.dark-mode nav {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.dark-mode .quiz-section,
+.dark-mode .leaderboard-section,
+.dark-mode .dashboard-section,
+.dark-mode .course-card {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.dark-mode .quiz-option,
+.dark-mode .leaderboard-entry,
+.dark-mode .dashboard-card {
+  background: #374151;
+  color: #f9fafb;
+}
+
+.dark-mode p,
+.dark-mode span,
+.dark-mode label {
+  color: #d1d5db;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: #374151;
+  color: #fff;
+  border-color: #4b5563;
+}
+
+.dark-mode .quiz-question {
+  border-color: #4b5563;
+}
+
+.dark-mode .quiz-result {
+  background: #14532d;
+  color: #fff;
+}
+
+.theme-toggle {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.theme-toggle:hover {
+  background: #1d4ed8;
+}
+
+/* Complete Dark Mode Fix */
+
+body.dark-mode,
+body.dark-mode #root {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.dark-mode header,
+.dark-mode footer,
+.dark-mode nav,
+.dark-mode section,
+.dark-mode main {
+  color: #f9fafb;
+}
+
+.dark-mode .hero,
+.dark-mode .about,
+.dark-mode .courses,
+.dark-mode .lesson-layout,
+.dark-mode .lesson-content,
+.dark-mode .lesson-sidebar,
+.dark-mode .playground-section,
+.dark-mode .editor-panel,
+.dark-mode .preview-panel {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.dark-mode .course-card,
+.dark-mode .quiz-section,
+.dark-mode .dashboard-section,
+.dark-mode .leaderboard-section {
+  background-color: #1f2937;
+  color: #f9fafb;
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode a {
+  color: #f9fafb;
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background-color: #374151;
+  color: white;
+  border: 1px solid #4b5563;
+}
+
+.dark-mode .quiz-option,
+.dark-mode .dashboard-card,
+.dark-mode .leaderboard-entry {
+  background-color: #374151;
+  color: white;
+}
+
+.dark-mode .quiz-result {
+  background-color: #14532d;
+  color: white;
+}
+
+.dark-mode button:not(.theme-toggle) {
+  color: white;
+}
+
+.dark-mode .theme-toggle {
+  background-color: #facc15;
+  color: #111827;
+}
+/* Code Playground Dark Mode */
+.dark-mode .playground-section,
+.dark-mode .code-playground,
+.dark-mode .editor-panel,
+.dark-mode .preview-panel {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+.dark-mode .playground-section h2,
+.dark-mode .code-playground h2,
+.dark-mode .editor-panel h3,
+.dark-mode .preview-panel h3 {
+  color: #f9fafb !important;
+}
+/* Interactive Code Playground - Dark Mode */
+
+.dark-mode .playground {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+.dark-mode .playground-heading {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+.dark-mode .playground-heading h2,
+.dark-mode .playground-heading p {
+  color: #f9fafb !important;
+}
+
+.dark-mode .playground-grid {
+  background-color: #111827 !important;
+}
+
+.dark-mode .editor-panel,
+.dark-mode .preview-panel {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+.dark-mode .panel-heading {
+  background-color: #374151 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+.dark-mode .editor-panel textarea {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  border-color: #374151 !important;
+}
+
+.dark-mode .preview-panel iframe {
+  background-color: #1f2937 !important;
+}
+/* Dark Mode - Outer Playground Section */
+
+.dark-mode .playground {
+  background: #111827 !important;
+  color: #f9fafb !important;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: none !important;
+}
+
+.dark-mode .playground::before,
+.dark-mode .playground::after {
+  background: #111827 !important;
+}
+/* Fix outer background around Code Playground */
+
+body.dark-mode #root {
+  background-color: #111827 !important;
+}
+
+body.dark-mode main {
+  background-color: #111827 !important;
+}
+
+body.dark-mode .playground {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #111827 !important;
+}
+
+body.dark-mode .playground-heading,
+body.dark-mode .playground-grid {
+  background-color: #111827 !important;
+}
